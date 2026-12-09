@@ -20,9 +20,9 @@ const card = {type:"flex", altText:"呂奕篁 電子名片", contents:{type:"bub
     {type:"button", style:"primary", color:"#001229", action:{type:"uri", label:"開啟電子名片", uri:PAGE + "?v=" + VER}},
     {type:"button", style:"secondary", height:"sm", action:{type:"uri", label:"分享給朋友", uri:"https://liff.line.me/" + LIFF_ID}}]}}};
 // 經紀人版（?card=broker；LIFF 會把 liff.line.me/ID?card=broker 的參數帶回來，init 後再讀）
-const BROKER_PAGE = PAGE + "broker/", BROKER_VER = "1151209a";
+const BROKER_PAGE = PAGE + "broker/", BROKER_VER = "1151209b";
 const broker = {type:"flex", altText:"呂奕篁 保險經紀人 電子名片", contents:{type:"bubble", size:"mega",
-  hero:{type:"image", url:BROKER_PAGE+"hero_broker_v3.png", size:"full", aspectRatio:"5:3", aspectMode:"cover"},
+  hero:{type:"image", url:BROKER_PAGE+"hero_broker_v4.png", size:"full", aspectRatio:"5:3", aspectMode:"cover"},
   body:{type:"box", layout:"vertical", spacing:"xs", contents:[
     {type:"text", text:"呂奕篁", weight:"bold", size:"xl", color:"#103A2E"},
     {type:"text", text:"奕篁保險經紀人事務所", size:"sm", color:"#1D2A25", weight:"bold", wrap:true, margin:"sm"},
@@ -37,7 +37,7 @@ const say = t => { msg.textContent = t; };
   try {
     await liff.init({liffId: LIFF_ID});
     if (new URLSearchParams(location.search).get("card") === "broker") {
-      pick = broker; document.querySelector("img").src = BROKER_PAGE + "hero_broker_v3.png";
+      pick = broker; document.querySelector("img").src = BROKER_PAGE + "hero_broker_v4.png";
       document.querySelector("h1").textContent = "分享保險經紀人名片";
     }
     if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }

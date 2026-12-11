@@ -3,8 +3,8 @@
 *{box-sizing:border-box;margin:0}body{min-height:100vh;background:#e9edf2;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;padding:18px;color:#001229}
 main{max-width:420px;margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px #0002}img{display:block;width:100%}
 .b{padding:20px 22px 24px}h1{font-size:22px}p{margin-top:6px;color:#556;font-size:15px;line-height:1.6;min-height:24px}
-button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:10px;background:#001229;color:#fff;font:700 17px inherit;font-family:inherit}button:disabled{opacity:.45}
-</style></head><body><main><img src="front_art2.png" alt="呂奕篁 電子名片"><div class="b"><h1>分享電子名片</h1><p id="msg">準備中…</p><button id="go" disabled>選擇好友或群組</button></div></main>
+button[hidden]{display:none}#go2{background:#103A2E}button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:10px;background:#001229;color:#fff;font:700 17px inherit;font-family:inherit}button:disabled{opacity:.45}
+</style></head><body><main><img src="front_art2.png" alt="呂奕篁 電子名片"><div class="b"><h1>分享電子名片</h1><p id="msg">準備中…</p><button id="go" disabled>選擇好友或群組</button><button id="go2" disabled hidden>分享保險經紀人名片</button></div></main>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 const LIFF_ID = "2012770271-Ogi27FNx";
@@ -31,26 +31,33 @@ const broker = {type:"flex", altText:"呂奕篁 保險經紀人 電子名片", c
     {type:"button", style:"primary", color:"#103A2E", action:{type:"uri", label:"開啟電子名片", uri:BROKER_PAGE + "?v=" + BROKER_VER}},
     {type:"button", style:"secondary", height:"sm", action:{type:"uri", label:"分享給朋友", uri:"https://liff.line.me/" + LIFF_ID + "?card=broker"}}]}}};
 let pick = card;
-const msg = document.getElementById("msg"), go = document.getElementById("go");
+const msg = document.getElementById("msg"), go = document.getElementById("go"), go2 = document.getElementById("go2");
+let both = false;
 const say = t => { msg.textContent = t; };
 (async () => {
   try {
     await liff.init({liffId: LIFF_ID});
-    if (new URLSearchParams(location.search).get("card") === "broker") {
+    const which = new URLSearchParams(location.search).get("card");
+    if (which === "broker") {
       pick = broker; document.querySelector("img").src = BROKER_PAGE + "hero_broker_v4.png";
       document.querySelector("h1").textContent = "分享保險經紀人名片";
+    } else if (which !== "gs") {   // 12-11 沒指定（LINE 選單「分享名片」）→ 兩張都能選
+      both = true; document.querySelector("h1").textContent = "分享名片";
+      go.textContent = "分享國祥／國敬名片"; go2.hidden = false;
     }
     if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
     if (!liff.isApiAvailable("shareTargetPicker")) { say("這個環境不能分享，請確認 LIFF 的 Share target picker 已開啟，並用 LINE 開啟。"); return; }
-    say("按下按鈕，選擇要傳給誰。"); go.disabled = false;
+    say(both ? "選要分享哪一張，再選擇要傳給誰。" : "按下按鈕，選擇要傳給誰。"); go.disabled = false; go2.disabled = false;
   } catch (e) { say("開啟失敗：" + (e.message || e)); }
 })();
-go.addEventListener("click", async () => {
-  go.disabled = true;
+async function share(msgObj) {
+  go.disabled = go2.disabled = true;
   try {
-    const r = await liff.shareTargetPicker([pick]);
+    const r = await liff.shareTargetPicker([msgObj]);
     say(r ? "已傳送。可以再傳給其他人。" : "已取消，沒有傳送。");
   } catch (e) { say("傳送失敗：" + (e.message || e)); }
-  go.disabled = false;
-});
+  go.disabled = go2.disabled = false;
+}
+go.addEventListener("click", () => share(pick));
+go2.addEventListener("click", () => share(broker));
 </script></body></html>

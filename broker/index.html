@@ -19,9 +19,56 @@ a.p{grid-column:1/3;background:var(--navy);border-color:var(--navy);color:#fff}a
 dialog{border:0;border-radius:14px;padding:12px;width:min(440px,94vw)}dialog::backdrop{background:#000a}
 .tabs{display:flex;gap:8px;margin-bottom:10px}dialog button{flex:1;min-height:44px;border:1px solid #c9d4ce;border-radius:8px;background:#fff;color:var(--navy);font:700 15px inherit;font-family:inherit}
 dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{margin-top:10px;width:100%}
+
+/* 12-11 3D 翻面名片（參考 designlounge「Digital business card」互動：傾斜、翻面、點一下複製） */
+.scene{margin:-34px 16px 0;position:relative;container-type:inline-size;perspective:1400px}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.flip{position:relative;aspect-ratio:7/4;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.32,.72,0,1);cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:calc(var(--u)*16);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 calc(var(--u)*30) calc(var(--u)*50) calc(var(--u)*-24) rgba(10,30,22,.55),0 calc(var(--u)*4) calc(var(--u)*10) rgba(10,30,22,.18)}
+.scene{--u:calc(100cqw/560)}
+.front{background:radial-gradient(120% 140% at 100% 0%,#1b4d3e 0%,#103a2e 55%,#0c2e24 100%);color:#efe9dc;padding:calc(var(--u)*34) calc(var(--u)*38)}
+.front::after{content:"";position:absolute;inset:calc(var(--u)*10);border:1px solid rgba(214,180,120,.28);border-radius:calc(var(--u)*10);pointer-events:none}
+.org{font-size:calc(var(--u)*17);letter-spacing:.22em;color:#e8c98f}
+.nm{margin-top:calc(var(--u)*18);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:700;font-size:calc(var(--u)*68);line-height:1;letter-spacing:.12em;
+ background:linear-gradient(100deg,#b8894a 0%,#f2d199 30%,#c99a55 50%,#f6dcaa 70%,#b8894a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s cubic-bezier(.2,.7,.2,1) infinite alternate}
+.nm small{margin-left:calc(var(--u)*14);font-family:'Microsoft JhengHei','PingFang TC',sans-serif;font-weight:400;font-size:calc(var(--u)*20);letter-spacing:.08em}
+@keyframes foil{from{background-position:0 0}to{background-position:100% 0}}
+.ttl{margin-top:calc(var(--u)*12);font-size:calc(var(--u)*19);letter-spacing:.06em;color:#bfd0c8}
+.rule{margin-top:calc(var(--u)*24);height:1px;background:linear-gradient(90deg,#d6a25a,rgba(214,162,90,0))}
+.cps{display:flex;justify-content:space-between;gap:calc(var(--u)*10);margin-top:calc(var(--u)*14)}
+.cp{position:relative;display:flex;align-items:center;gap:calc(var(--u)*10);min-height:max(36px,calc(var(--u)*44));padding:0 calc(var(--u)*12);margin:0 calc(var(--u)*-12);
+ border:0;border-radius:calc(var(--u)*8);background:none;color:#f1ece2;font:500 calc(var(--u)*21) 'Microsoft JhengHei','PingFang TC',sans-serif;white-space:nowrap;cursor:pointer;transition:background .16s}
+.cp:hover,.cp.ok{background:#1b4d3e}.cp i{font-style:normal;color:#d6a25a}
+.tagc{position:absolute;right:calc(var(--u)*8);top:calc(var(--u)*-22);padding:calc(var(--u)*3) calc(var(--u)*9);border-radius:calc(var(--u)*5);background:#f0c98a;color:#103a2e;font-size:calc(var(--u)*15);font-weight:700;letter-spacing:.08em;opacity:0;transform:translateY(calc(var(--u)*4));transition:opacity .18s,transform .18s;pointer-events:none}
+.cp.ok .tagc{opacity:1;transform:none}
+.back{transform:rotateY(180deg);background:#f3efe6;color:#132a24;display:flex;align-items:center;gap:calc(var(--u)*30);padding:calc(var(--u)*30) calc(var(--u)*36)}
+.qr{flex:none;width:calc(var(--u)*196);padding:calc(var(--u)*12);background:#fff;border-radius:calc(var(--u)*10);box-shadow:0 0 0 1px #e3ddd0}
+.qr svg{display:block;width:100%;height:auto}
+.bk h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:calc(var(--u)*30);line-height:1.15}
+.bk p{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*17);line-height:1.55;color:#5a6662}
+.bk a{display:inline-block;margin-top:calc(var(--u)*16);padding:calc(var(--u)*11) calc(var(--u)*22);border:0;border-radius:999px;background:#103a2e;color:#f1ece2;font-size:calc(var(--u)*19);font-weight:700}
+.ctl{display:flex;align-items:center;gap:10px;margin:12px 16px 0}
+.ctl button{flex:none;min-height:40px;padding:0 18px;border:1px solid #c9d4ce;border-radius:999px;background:#fff;color:var(--navy);font:700 14px 'Microsoft JhengHei','PingFang TC',sans-serif}
+.st{font-size:12.5px;color:var(--sub);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.tilt,.flip,.cp,.tagc{transition:none}.nm{animation:none}.flip,.flip.on{transform:none}.back{transform:none}.face{backface-visibility:visible}.flip .back,.flip.on .front{opacity:0;visibility:hidden}.flip.on .back{opacity:1;visibility:visible}}
 </style></head><body><main>
 <div class="hero"><img src="hero_broker_v4.png" alt="奕篁保險經紀人事務所"></div>
-<section class="card"><h1>呂奕篁<small>Connor Lu</small></h1><div class="job">執業保險經紀人</div><div class="lic">人身、財產保險經紀人・執業土木技師</div></section>
+<div class="scene" id="scene"><div class="tilt" id="tilt"><div class="flip" id="card">
+<section class="face front" id="fr" aria-label="名片正面">
+<div class="org">奕篁保險經紀人事務所</div>
+<h1 class="nm">呂奕篁<small>Connor Lu</small></h1>
+<div class="ttl">執業保險經紀人・執業土木技師</div>
+<div class="rule"></div>
+<div class="cps"><button class="cp" data-v="connor.inspro@gmail.com" data-n="Email" aria-label="複製 Email connor.inspro@gmail.com"><i>✉</i>connor.inspro@gmail.com<span class="tagc" aria-hidden="true">已複製</span></button>
+<button class="cp" data-v="0923-732-211" data-n="電話" aria-label="複製電話 0923-732-211"><i>☏</i>0923-732-211<span class="tagc" aria-hidden="true">已複製</span></button></div>
+</section>
+<section class="face back" id="bk" aria-label="名片背面" inert>
+<div class="qr"><svg viewBox="0 0 33 33" role="img" aria-label="QR code：開啟這張電子名片"><path class="qrline" stroke="#13281f" d="M0 0.5h7m1 0h5m3 0h3m2 0h1m2 0h1m1 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m4 0h2m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h5m1 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h5m1 0h2m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m3 0h1m3 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-24 1h1m4 0h6m4 0h3m6 0h1m5 0h2m-33 1h1m2 0h3m1 0h3m1 0h1m2 0h1m2 0h3m3 0h2m3 0h4m-31 1h1m1 0h7m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m-30 1h4m2 0h1m2 0h3m2 0h1m2 0h2m2 0h1m1 0h1m1 0h5m-30 1h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h4m1 0h1m1 0h3m1 0h2m3 0h1m-32 1h1m2 0h1m3 0h2m1 0h3m3 0h5m2 0h1m2 0h2m1 0h4m-33 1h3m1 0h5m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m2 0h4m1 0h2m-31 1h5m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h3m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h5m3 0h2m1 0h2m2 0h2m5 0h1m1 0h2m3 0h1m-33 1h1m2 0h3m2 0h1m4 0h1m1 0h1m1 0h10m2 0h2m1 0h1m-29 1h3m1 0h3m1 0h1m2 0h1m3 0h2m2 0h2m2 0h1m1 0h2m1 0h1m-33 1h3m1 0h1m4 0h1m1 0h2m4 0h3m2 0h5m1 0h5m-33 1h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-32 1h6m3 0h1m1 0h3m2 0h2m1 0h1m2 0h2m4 0h1m-29 1h1m3 0h1m1 0h2m4 0h1m3 0h2m2 0h1m5 0h3m1 0h2m-32 1h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h2m1 0h3m5 0h1m2 0h2m1 0h1m-33 1h2m2 0h1m1 0h2m2 0h2m1 0h2m2 0h2m3 0h7m-21 1h2m3 0h5m1 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h1m5 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m5 0h2m1 0h3m4 0h1m1 0h1m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h2m4 0h2m4 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h5m1 0h2m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h3m2 0h3m1 0h1m3 0h2m1 0h3m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h2m4 0h1m2 0h1m2 0h6m-31 1h7m2 0h2m1 0h2m3 0h2m3 0h6m3 0h1"/></svg></div>
+<div class="bk"><h3>掃描開啟<br>電子名片</h3><p>台中市沙鹿區<br>北勢東路185號1樓</p><a href="contact.vcf" download="呂奕篁_保險經紀人.vcf">存到聯絡人</a></div>
+</section></div></div></div>
+<div class="ctl"><button id="fb" aria-pressed="false" aria-controls="card">翻到背面</button><p class="st" id="st" role="status" aria-live="polite">點 Email 或電話可複製，翻面看 QR code</p></div>
 <section class="box"><h2>COMPANY</h2>
 <div class="row"><div>奕篁保險經紀人事務所<b class="tag">執業經紀人</b><span class="en">執業證照 人身 BL000503・財產 BP000428<br>公會會員 B200445</span></div><span class="r">扣繳統編 62296859</span></div>
 <div class="row"><div>奕篁土木技師事務所<b class="tag">執業技師</b><span class="en">技師執業執照 技執字第 011400 號</span></div><span class="r">扣繳統編 62260803</span></div></section>
@@ -40,4 +87,17 @@ document.getElementById("lic").onclick=e=>{e.preventDefault();d.showModal();};
 document.getElementById("close").onclick=()=>d.close();
 function tabs(dl,img){dl.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{dl.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");img.src=b.dataset.f;});}
 tabs(d,im);
+
+// 3D 翻面名片
+const card=document.getElementById("card"),fr=document.getElementById("fr"),bk=document.getElementById("bk"),fb=document.getElementById("fb"),st=document.getElementById("st"),tilt=document.getElementById("tilt"),scene=document.getElementById("scene");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setFlip(b){card.classList.toggle("on",b);fb.setAttribute("aria-pressed",b);fb.textContent=b?"翻回正面":"翻到背面";fr.inert=b;bk.inert=!b;}
+fb.onclick=()=>setFlip(!card.classList.contains("on"));
+card.addEventListener("click",e=>{if(!e.target.closest("button,a"))setFlip(!card.classList.contains("on"));});
+if(!still){scene.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateX(${-y*8}deg) rotateY(${x*10}deg)`;});
+ scene.addEventListener("pointerleave",()=>{tilt.style.transform="";});}
+function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}a.remove();return ok;}
+document.querySelectorAll(".cp").forEach(b=>b.onclick=async e=>{e.stopPropagation();const v=b.dataset.v;let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true;}catch(_){ok=fallbackCopy(v);}
+ if(ok){b.classList.add("ok");st.textContent=b.dataset.n+" 已複製："+v;setTimeout(()=>b.classList.remove("ok"),1600);}else{st.textContent="這裡不能自動複製，請長按選取 "+v;}});
 </script></body></html>

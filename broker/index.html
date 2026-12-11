@@ -19,6 +19,10 @@ a.p{grid-column:1/3;background:var(--navy);border-color:var(--navy);color:#fff}a
 dialog{border:0;border-radius:14px;padding:12px;width:min(440px,94vw)}dialog::backdrop{background:#000a}
 .tabs{display:flex;gap:8px;margin-bottom:10px}dialog button{flex:1;min-height:44px;border:1px solid #c9d4ce;border-radius:8px;background:#fff;color:var(--navy);font:700 15px inherit;font-family:inherit}
 dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{margin-top:10px;width:100%}
+/* 12-11 CONTACT 一鍵複製 */
+.info .cp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ck{flex:none;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;padding:2px 8px;border-radius:4px;background:#f3eee2;transition:background .15s,color .15s}
+.cp.ok .ck{background:var(--navy);color:#fff}
 </style></head><body><main>
 <div class="hero"><img src="hero_broker_v4.png" alt="奕篁保險經紀人事務所"></div>
 <section class="card"><h1>呂奕篁<small>Connor Lu</small></h1><div class="job">執業保險經紀人</div><div class="lic">人身、財產保險經紀人・執業土木技師</div></section>
@@ -27,7 +31,7 @@ dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{m
 <div class="row"><div>奕篁土木技師事務所<b class="tag">執業技師</b><span class="en">技師執業執照 技執字第 011400 號</span></div><span class="r">扣繳統編 62260803</span></div></section>
 <section class="box"><h2>EDUCATION</h2>
 <div class="row"><div>國立臺灣大學 土木工程學系<span class="en">National Taiwan University, Civil Engineering</span></div><span class="r">學士、碩士</span></div></section>
-<section class="box info"><h2>CONTACT</h2><div>0923-732-211</div><div>connor.inspro@gmail.com</div><div>台中市沙鹿區北勢東路185號1樓<span class="en">1F., No. 185, Beishi E. Rd., Puzi Vil., Shalu Dist., Taichung City 433110, Taiwan (R.O.C.)</span></div></section>
+<section class="box info"><h2>CONTACT</h2><div class="cp" data-v="0923-732-211" role="button" tabindex="0" aria-label="複製電話 0923-732-211"><span>0923-732-211</span><b class="ck">複製</b></div><div class="cp" data-v="connor.inspro@gmail.com" role="button" tabindex="0" aria-label="複製 Email connor.inspro@gmail.com"><span>connor.inspro@gmail.com</span><b class="ck">複製</b></div><div class="cp" data-v="台中市沙鹿區北勢東路185號1樓" role="button" tabindex="0" aria-label="複製地址"><span>台中市沙鹿區北勢東路185號1樓<span class="en">1F., No. 185, Beishi E. Rd., Puzi Vil., Shalu Dist., Taichung City 433110, Taiwan (R.O.C.)</span></span><b class="ck">複製</b></div></section>
 <nav><a class="p" href="contact.vcf" download="呂奕篁_保險經紀人.vcf">存到聯絡人</a><a href="tel:+886923732211">撥打電話</a><a href="mailto:connor.inspro@gmail.com">寄 Email</a>
 <a href="#" id="lic">執業證照</a><a href="https://www.piba.org.tw/cust/" target="_blank" rel="noopener">公會名冊查證</a></nav>
 <p class="note">洽訂保險契約時依規定出示執業證照</p>
@@ -39,4 +43,11 @@ const d=document.getElementById("dlg"),im=document.getElementById("limg");
 document.getElementById("lic").onclick=e=>{e.preventDefault();d.showModal();};
 document.getElementById("close").onclick=()=>d.close();
 d.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{d.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");im.src=b.dataset.f;});
+
+// CONTACT 一鍵複製
+function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}a.remove();return ok;}
+document.querySelectorAll(".cp").forEach(r=>{const go=async()=>{const v=r.dataset.v,k=r.querySelector(".ck");let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true;}catch(_){ok=fallbackCopy(v);}
+ k.textContent=ok?"已複製 ✓":"請長按選取";r.classList.toggle("ok",ok);clearTimeout(r._t);r._t=setTimeout(()=>{k.textContent="複製";r.classList.remove("ok");},1600);};
+ r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
 </script></body></html>

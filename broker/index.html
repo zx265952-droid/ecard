@@ -20,9 +20,7 @@ dialog{border:0;border-radius:14px;padding:12px;width:min(440px,94vw)}dialog::ba
 .tabs{display:flex;gap:8px;margin-bottom:10px}dialog button{flex:1;min-height:44px;border:1px solid #c9d4ce;border-radius:8px;background:#fff;color:var(--navy);font:700 15px inherit;font-family:inherit}
 dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{margin-top:10px;width:100%}
 /* 12-11 CONTACT 一鍵複製 */
-.info .cp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ck{flex:none;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;padding:2px 8px;border-radius:4px;background:#f3eee2;transition:background .15s,color .15s}
-.cp.ok .ck{background:var(--navy);color:#fff}
+.info .cp{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.info .cp::before{content:"";position:absolute;inset:2px -10px;border-radius:8px;background:transparent;transition:background .16s;z-index:0}.info .cp>*{position:relative;z-index:1}.info .cp.ok::before{background:#f3eee2}.info .cp{transition:transform .12s}.info .cp:active{transform:scale(.985)}.info .cp:active::before{background:#eef0ec}.ck{position:absolute;right:0;top:-12px;padding:2px 8px;border-radius:5px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}.cp.ok .ck{opacity:1;transform:none}
 </style></head><body><main>
 <div class="hero"><img src="hero_broker_v4.png" alt="奕篁保險經紀人事務所"></div>
 <section class="card"><h1>呂奕篁<small>Connor Lu</small></h1><div class="job">執業保險經紀人</div><div class="lic">人身、財產保險經紀人・執業土木技師</div></section>
@@ -31,7 +29,7 @@ dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{m
 <div class="row"><div>奕篁土木技師事務所<b class="tag">執業技師</b><span class="en">技師執業執照 技執字第 011400 號</span></div><span class="r">扣繳統編 62260803</span></div></section>
 <section class="box"><h2>EDUCATION</h2>
 <div class="row"><div>國立臺灣大學 土木工程學系<span class="en">National Taiwan University, Civil Engineering</span></div><span class="r">學士、碩士</span></div></section>
-<section class="box info"><h2>CONTACT</h2><div class="cp" data-v="0923-732-211" role="button" tabindex="0" aria-label="複製電話 0923-732-211"><span>0923-732-211</span><b class="ck">複製</b></div><div class="cp" data-v="connor.inspro@gmail.com" role="button" tabindex="0" aria-label="複製 Email connor.inspro@gmail.com"><span>connor.inspro@gmail.com</span><b class="ck">複製</b></div><div class="cp" data-v="台中市沙鹿區北勢東路185號1樓" role="button" tabindex="0" aria-label="複製地址"><span>台中市沙鹿區北勢東路185號1樓<span class="en">1F., No. 185, Beishi E. Rd., Puzi Vil., Shalu Dist., Taichung City 433110, Taiwan (R.O.C.)</span></span><b class="ck">複製</b></div></section>
+<section class="box info"><h2>CONTACT</h2><div class="cp" data-v="0923-732-211" role="button" tabindex="0" aria-label="複製電話 0923-732-211"><span>0923-732-211</span><b class="ck" aria-hidden="true">已複製</b></div><div class="cp" data-v="connor.inspro@gmail.com" role="button" tabindex="0" aria-label="複製 Email connor.inspro@gmail.com"><span>connor.inspro@gmail.com</span><b class="ck" aria-hidden="true">已複製</b></div><div class="cp" data-v="台中市沙鹿區北勢東路185號1樓" role="button" tabindex="0" aria-label="複製地址"><span>台中市沙鹿區北勢東路185號1樓<span class="en">1F., No. 185, Beishi E. Rd., Puzi Vil., Shalu Dist., Taichung City 433110, Taiwan (R.O.C.)</span></span><b class="ck" aria-hidden="true">已複製</b></div></section>
 <nav><a class="p" href="contact.vcf" download="呂奕篁_保險經紀人.vcf">存到聯絡人</a><a href="tel:+886923732211">撥打電話</a><a href="mailto:connor.inspro@gmail.com">寄 Email</a>
 <a href="#" id="lic">執業證照</a><a href="https://www.piba.org.tw/cust/" target="_blank" rel="noopener">公會名冊查證</a></nav>
 <p class="note">洽訂保險契約時依規定出示執業證照</p>
@@ -46,8 +44,5 @@ d.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{d.querySelectorAll(
 
 // CONTACT 一鍵複製
 function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}a.remove();return ok;}
-document.querySelectorAll(".cp").forEach(r=>{const go=async()=>{const v=r.dataset.v,k=r.querySelector(".ck");let ok=false;
- try{await navigator.clipboard.writeText(v);ok=true;}catch(_){ok=fallbackCopy(v);}
- k.textContent=ok?"已複製 ✓":"請長按選取";r.classList.toggle("ok",ok);clearTimeout(r._t);r._t=setTimeout(()=>{k.textContent="複製";r.classList.remove("ok");},1600);};
- r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+document.querySelectorAll(".cp").forEach(r=>{const k=r.querySelector(".ck");let lp=0,done=false;const go=async()=>{const v=r.dataset.v;let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(_){ok=fallbackCopy(v);}k.textContent=ok?"已複製":"無法複製";if(ok&&navigator.vibrate)navigator.vibrate(12);r.classList.add("ok");clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove("ok"),1600);};r.addEventListener("touchstart",()=>{done=false;lp=setTimeout(()=>{done=true;go();},500);},{passive:true});r.addEventListener("touchmove",()=>clearTimeout(lp),{passive:true});r.addEventListener("touchend",()=>clearTimeout(lp));r.addEventListener("contextmenu",e=>e.preventDefault());r.onclick=()=>{if(done){done=false;return;}go();};r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
 </script></body></html>

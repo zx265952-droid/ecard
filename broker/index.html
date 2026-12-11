@@ -18,7 +18,7 @@ a.p{grid-column:1/3;background:var(--navy);border-color:var(--navy);color:#fff}a
 .note{margin:14px 16px 0;font-size:11.5px;color:var(--sub);line-height:1.7;text-align:center}
 dialog{border:0;border-radius:14px;padding:12px;width:min(440px,94vw)}dialog::backdrop{background:#000a}
 .tabs{display:flex;gap:8px;margin-bottom:10px}dialog button{flex:1;min-height:44px;border:1px solid #c9d4ce;border-radius:8px;background:#fff;color:var(--navy);font:700 15px inherit;font-family:inherit}
-dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{margin-top:10px;width:100%}
+.tip{margin-top:8px;font-size:12px;color:var(--sub);text-align:center}dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{margin-top:10px;width:100%}
 </style></head><body><main>
 <div class="hero"><img src="hero_broker_v4.png" alt="奕篁保險經紀人事務所"></div>
 <section class="card"><h1>呂奕篁<small>Connor Lu</small></h1><div class="job">執業保險經紀人</div><div class="lic">人身、財產保險經紀人・執業土木技師</div></section>
@@ -29,14 +29,21 @@ dialog button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.x{m
 <div class="row"><div>國立臺灣大學 土木工程學系<span class="en">National Taiwan University, Civil Engineering</span></div><span class="r">學士、碩士</span></div></section>
 <section class="box info"><h2>CONTACT</h2><div>0923-732-211</div><div>connor.inspro@gmail.com</div><div>台中市沙鹿區北勢東路185號1樓<span class="en">1F., No. 185, Beishi E. Rd., Puzi Vil., Shalu Dist., Taichung City 433110, Taiwan (R.O.C.)</span></div></section>
 <nav><a class="p" href="contact.vcf" download="呂奕篁_保險經紀人.vcf">存到聯絡人</a><a href="tel:+886923732211">撥打電話</a><a href="mailto:connor.inspro@gmail.com">寄 Email</a>
-<a href="#" id="lic">執業證照</a><a href="https://www.piba.org.tw/cust/" target="_blank" rel="noopener">公會名冊查證</a></nav>
+<a href="#" id="lic">執業證照</a><a href="https://www.piba.org.tw/cust/" target="_blank" rel="noopener">公會名冊查證</a>
+<a class="w" href="#" id="nc">名片圖</a></nav>
 <p class="note">洽訂保險契約時依規定出示執業證照</p>
 </main>
 <dialog id="dlg"><div class="tabs"><button class="on" data-f="license_BP000428.jpg">財產 BP000428</button><button data-f="license_BL000503.jpg">人身 BL000503</button></div>
 <img id="limg" src="license_BP000428.jpg" alt="執業證照"><button class="x" id="close">關閉</button></dialog>
+<dialog id="dlg2"><div class="tabs"><button class="on" data-f="namecard_front_v1.jpg">正面</button><button data-f="namecard_back_v1.jpg">背面</button></div>
+<img id="nimg" src="namecard_front_v1.jpg" alt="名片"><p class="tip">長按圖片可儲存</p><button class="x" id="close2">關閉</button></dialog>
 <script>
 const d=document.getElementById("dlg"),im=document.getElementById("limg");
 document.getElementById("lic").onclick=e=>{e.preventDefault();d.showModal();};
 document.getElementById("close").onclick=()=>d.close();
-d.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{d.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");im.src=b.dataset.f;});
+function tabs(dl,img){dl.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{dl.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");img.src=b.dataset.f;});}
+tabs(d,im);
+const d2=document.getElementById("dlg2");tabs(d2,document.getElementById("nimg"));
+document.getElementById("nc").onclick=e=>{e.preventDefault();d2.showModal();};
+document.getElementById("close2").onclick=()=>d2.close();
 </script></body></html>
